@@ -20,7 +20,7 @@ COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/ecosystem.config.js .
+COPY --from=builder /app/ecosystem.config.cjs .
 
 # Install PM2 globally
 RUN npm install -g pm2
@@ -29,4 +29,4 @@ RUN npm install -g pm2
 EXPOSE 3001
 
 # Start command
-CMD ["pm2-runtime", "ecosystem.config.js"]
+CMD ["pm2-runtime", "ecosystem.config.cjs"]

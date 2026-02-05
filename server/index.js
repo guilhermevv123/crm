@@ -3,7 +3,9 @@ import 'dotenv/config'; // Load environment variables
 import express from 'express';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
-import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@whiskeysockets/baileys';
+import baileys from '@whiskeysockets/baileys';
+const makeWASocket = baileys.default || baileys;
+const { DisconnectReason, useMultiFileAuthState } = baileys;
 import pino from 'pino';
 import fs from 'fs';
 import path from 'path';
@@ -17,7 +19,8 @@ import {
     getChatById,
     getContact,
     saveProfilePicture,
-    getProfilePicture 
+    getProfilePicture,
+    initDatabase 
 } from './database.js';
 
 const app = express();
@@ -210,7 +213,10 @@ async function createSession(userId, socket) {
          // If not connected, check if we have a pending QR to show
          const lastQr = lastQrCodes.get(userId);
          if (lastQr) {
+             console.log(`[${userId}] Session exists but not connected, re-emitting last QR`);
              socket.emit('qr', lastQr);
+         } else {
+             console.log(`[${userId}] Session exists but no user and no QR. This shouldn't happen usually.`);
          }
       }
       
