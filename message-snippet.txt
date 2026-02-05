@@ -1,0 +1,52 @@
+                       `}>
+                          {/* Media Content */}
+                          {msg.mediaType === 'image' && msg.mediaUrl && (
+                              <img 
+                                  src={msg.mediaUrl} 
+                                  alt="Imagem" 
+                                  className="max-w-full rounded-md mb-1"
+                                  style={{ maxHeight: '300px' }}
+                              />
+                          )}
+                          {msg.mediaType === 'video' && msg.mediaUrl && (
+                              <video 
+                                  src={msg.mediaUrl} 
+                                  controls 
+                                  className="max-w-full rounded-md mb-1"
+                                  style={{ maxHeight: '300px' }}
+                              />
+                          )}
+                          {msg.mediaType === 'audio' && msg.mediaUrl && (
+                              <audio 
+                                  src={msg.mediaUrl} 
+                                  controls 
+                                  className="max-w-full mb-1"
+                              />
+                          )}
+                          {msg.mediaType === 'sticker' && msg.mediaUrl && (
+                              <img 
+                                  src={msg.mediaUrl} 
+                                  alt="Figurinha" 
+                                  className="max-w-[150px] rounded-md mb-1"
+                              />
+                          )}
+                          {msg.mediaType === 'document' && msg.mediaUrl && (
+                              <a 
+                                  href={msg.mediaUrl} 
+                                  download={msg.fileName}
+                                  className="flex items-center gap-2 text-blue-600 hover:underline mb-1"
+                              >
+                                  <span className="material-symbols-outlined">description</span>
+                                  {msg.fileName || 'Documento'}
+                              </a>
+                          )}
+                           <span className="text-[#111b21] leading-relaxed block pr-16 pb-2 break-words">
+                              {msg.text}
+                           </span>
+                           <span className="float-right text-[10px] text-slate-500 -mt-3 flex items-center gap-1">
+                              {msg.timestamp}
+                              {msg.sender === 'me' && (
+                                 <span className="material-symbols-outlined text-[14px] text-blue-400">done_all</span>
+                              )}
+                           </span>
+                       </div>

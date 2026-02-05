@@ -1,0 +1,7 @@
+{
+  "name": "DIMOND CRM",
+  "description": "A specialized CRM for solar energy sales and operations, featuring lead management, sales funnels, and performance analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
