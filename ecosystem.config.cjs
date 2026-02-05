@@ -12,7 +12,7 @@ module.exports = {
     out_file: './logs/pm2-out.log',
     log_date_format: 'YYYY-MM-DD HH:mm:ss',
     env: {
-      NODE_ENV: 'development'
+      NODE_ENV: process.env.NODE_ENV || 'production'
     }
   }]
 };
