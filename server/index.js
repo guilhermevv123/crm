@@ -478,17 +478,30 @@ io.on('connection', (socket) => {
 });
 
 // Serve static files in production
-if (process.env.NODE_ENV === 'production') {
-    const __dirname = path.resolve();
-    app.use(express.static(path.join(__dirname, 'dist')));
+const isProduction = process.env.NODE_ENV === 'production';
+const distPath = path.join(path.resolve(), 'dist');
+const hasDist = fs.existsSync(distPath);
 
+if (isProduction || hasDist) {
+    console.log(`[Server] Serving static files from: ${distPath}`);
+    app.use(express.static(distPath));
+
+    // Handle SPA routing
     app.get('*', (req, res) => {
-        res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+        const indexPath = path.join(distPath, 'index.html');
+        if (fs.existsSync(indexPath)) {
+            res.sendFile(indexPath);
+        } else {
+            res.status(404).send('Frontend build not found. Did you run npm run build?');
+        }
     });
+} else {
+    console.log('[Server] Running in development mode (not serving static files)');
 }
 
 const PORT = process.env.PORT || 3001;
 httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on port ${PORT}`);
+    console.log(`NODE_ENV is: "${process.env.NODE_ENV}"`);
     initDatabase();
 });
